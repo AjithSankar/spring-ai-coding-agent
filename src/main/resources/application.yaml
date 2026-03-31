@@ -1,3 +1,16 @@
 spring:
   application:
     name: spring-ai-coding-agent
+  ai:
+    ollama:
+      base-url: ${SPRING_AI_OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        model: qwen2.5:7b
+
+logging:
+  level:
+    # 1. See Ollama's reasoning and tool selection
+    org.springframework.ai: DEBUG
+
+    # 2. See the local tool execution and callback triggers
+    org.springaicommunity:agent: DEBUG
